@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Curso Do Ruby ao Milhão</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link rel="stylesheet" href="/css/popup.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D11C3A",
+                        "background-light": "#F9FAFB",
+                        "background-dark": "#111111",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "8px",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 1,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+
+        #app {
+            width: 500px;
+            height: 500px;
+        }
+
+    </style>
+</head>
+
+<body class="bg-background-dark font-display text-gray-200">
+
+    <div class="flex flex-col min-h-screen">
+        <div class="overlay" id="overlay">
+            <div class="popup-cadastro flex flex-col gap-5" id="popup-cadastro">
+            </div>
+        </div>
+
+        <section class="flex-grid">
+
+            <!-- Texto -->
+
+            <div class="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                        <div class="flex flex-col space-y-8 text-center lg:text-left">
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm">
+                                <span
+                                    class="bg-primary/20 text-primary px-3 py-1 rounded-full font-semibold text-xs uppercase tracking-wider">Últimas
+                                    vagas disponíveis</span>
+                                <span class="text-gray-400 font-medium">+ 1500 alunos</span>
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+                                Não fique para trás no mercado de tecnologia. <span class="text-primary">Domine o Ruby
+                                    agora.</span>
+                            </h1>
+                            <p class="text-lg text-gray-400 max-w-xl mx-auto lg:mx-0">
+                                O curso Do Ruby ao Milhão é para desenvolvedores que querem se destacar e construir
+                                aplicações robustas e escaláveis. Aprenda com os melhores e acelere sua carreira.
+                            </p>
+                            <div class="pt-2">
+                                <button
+                                    class="inline-block bg-primary text-white font-bold text-lg px-12 py-4 rounded-lg shadow-lg hover:bg-primary/90 transition-colors duration-300"
+                                    onclick="popupCadastro()">
+                                    Garantir minha vaga agora
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Imagem -->
+
+                        <div class="flex justify-center items-center">
+                            <div class="relative text-center">
+
+                                <div id="app"></div>
+
+                                <div class="mt-4">
+
+                                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-200">
+                                        Do <span class="text-primary">RUBY</span> ao Milhão
+                                    </h2>
+
+                                    <svg class="w-64 mx-auto mt-1 text-primary" fill="none" viewBox="0 0 259 23"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M1 10.9883C33.4503 2.03964 88.5862 -0.222616 119.5 5.48828C145.5 10.4883 176.667 21.3216 206 17.9883C237.5 14.4883 252.5 4.48828 258 1.98828"
+                                            stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+
+                                    </svg>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Viess -->
+
+                    <div class="mt-24 lg:mt-32">
+
+                        <div class="bg-gray-500/5 ring-1 ring-inset ring-gray-400/10 rounded-xl p-6 sm:p-8">
+
+                            <div class="flex items-center justify-center sm:justify-start gap-3 mb-6">
+                                <span class="material-symbols-outlined text-primary text-2xl">schedule</span>
+                                <p class="font-bold text-lg text-primary">Vagas se esgotando rapidamente!</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="bg-black/20 p-6 rounded-lg text-center">
+                                    <p class="text-5xl sm:text-6xl font-bold text-white">7</p>
+                                    <p class="text-gray-400 mt-2">Vagas Restantes</p>
+                                </div>
+
+                                <div class="bg-black/20 p-6 rounded-lg text-center">
+                                    <p class="text-5xl sm:text-6xl font-bold text-white" id="countdown">04:20:46</p>
+                                    <p class="text-gray-400 mt-2">Tempo Restante</p>
+                                </div>
+
+                            </div>
+
+                            <p class="text-center mt-8 text-sm text-gray-400">
+                                A oferta termina em breve. Garanta sua vaga antes que seja tarde demais!
+
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.1/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.1/examples/jsm/"
+  }
+}
+</script>
+
+    <script src="/js/countdown.js"></script>
+    <script src="/js/cadastro.js"></script>
+    <script type="module" src="/js/livro.js"></script>
+</body>
+
+</html>
