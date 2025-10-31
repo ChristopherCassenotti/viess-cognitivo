@@ -1,14 +1,29 @@
-<button class="self-end" onclick="closeCadastro()"><img src="../assets/remove.png" alt="Remover" width="24" height="24"></button>
-<h1 class="font-bold text-2xl">Cadastro</h1>
 <div class="flex flex-col items-center gap-5">
-    <div class="flex flex-col items-start gap-5">
-        <label for="email" class="hidden">Email</label>
-        <input class="placeholder:text-white"  id="email" placeholder="Email" type="text">
-        <label for="password" class="hidden">Senha</label>
-        <input class="placeholder:text-white" id="password" placeholder="Senha" type="password">
-        <label for="confirm-password" class="hidden">Confirme sua Senha</label>
-        <input class="placeholder:text-white" id="confirm-password" placeholder="Confirme sua Senha" type="password">
-    </div>
-    <button
-        class="inline-block bg-primary  text-white font-bold text-lg  px-12 py-4 rounded-lg shadow-lg hover:bg-primary/90 transition-colors duration-300">Cadastrar</button>
+  <form id="formCadastro" class="flex flex-col items-start gap-5">
+    <button class="self-end" type="button" onclick="closeCadastro()">
+      <img src="../assets/remove.png" alt="Remover" width="24" height="24">
+    </button>
+
+    <h1 class="font-bold text-2xl">Cadastro</h1>
+
+    <label for="name" class="hidden">Nome</label>
+    <input class="placeholder:text-white" id="name" placeholder="Nome e Sobrenome" type="text" autocomplete="name">
+
+    <label for="email" class="hidden">Email</label>
+    <input class="placeholder:text-white" id="email" placeholder="Email" type="email" autocomplete="email">
+
+    <label for="password" class="hidden">Senha</label>
+    <input class="placeholder:text-white" id="password" placeholder="Senha" type="password" autocomplete="new-password">
+
+    <label for="confirm-password" class="hidden">Confirme sua Senha</label>
+    <input class="placeholder:text-white" id="confirm-password" placeholder="Confirme sua Senha" type="password" autocomplete="new-password">
+
+    <label for="cpf" class="hidden">CPF</label>
+    <input class="placeholder:text-white" id="cpf" placeholder="CPF" type="text" inputmode="numeric" maxlength="14">
+
+    <button type="submit"
+      class="inline-block bg-primary text-white font-bold text-lg px-12 py-4 rounded-lg shadow-lg hover:bg-primary/90 transition-colors duration-300">
+      Cadastrar
+    </button>
+  </form>
 </div>

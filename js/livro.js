@@ -42,7 +42,7 @@ const bookGeo = new RoundedBoxGeometry(largura, altura, profund, 3, 0.006);
 
 // Carregar imagens
 const loader = new THREE.TextureLoader();
-const texMiolo = loader.load('./assets/x.png');
+const texMiolo = loader.load('./assets/pages.png');
 const texLombada = loader.load('./assets/lombada.png');
 const texTras = loader.load('../assets/tras.png');
 const texCapa = loader.load('./assets/capa.png');
