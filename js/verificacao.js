@@ -20,11 +20,21 @@ document.addEventListener('submit', function (event) {
     const regexSenha = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{6,}$/; // 6+ com letras e números
     const regexCPF = /^\d{11}$/;                                  // 11 dígitos (sem pontuação)
 
-    if (!regexNome.test(nome)) return alert('Digite seu nome completo (nome e sobrenome).');
-    if (!regexEmail.test(email)) return alert('Digite um e-mail válido.');
-    if (!regexSenha.test(senha)) return alert('A senha deve ter pelo menos 6 caracteres, incluindo letras e números.');
-    if (senha !== confirmarSenha) return alert('As senhas não conferem.');
-    if (!regexCPF.test(cpf)) return alert('Digite um CPF válido com 11 dígitos.');
+    if (!regexNome.test(nome)) 
+      return alert('Digite seu nome completo (nome e sobrenome).');
+
+    if (!regexEmail.test(email)) 
+      return alert('Digite um e-mail válido.');
+
+    if (!regexSenha.test(senha)) 
+      return alert('A senha deve ter pelo menos 6 caracteres, incluindo letras e números.');
+    
+    if (senha !== confirmarSenha) 
+      return alert('As senhas não conferem.');
+    
+    if (!regexCPF.test(cpf)) 
+      return alert('Digite um CPF válido com 11 dígitos.');
+    
     if (!validaCPF(cpf)) return alert('CPF inválido.');
 
     alert('Cadastro realizado com sucesso!');
@@ -32,12 +42,18 @@ document.addEventListener('submit', function (event) {
 
 // Máscara para CPF
 document.addEventListener('input', (e) => {
+
+    //Garante que o evento partiu de um input de texto
     if (!(e.target instanceof HTMLInputElement)) return;
+
+    //Evita formatar outros inputs
     if (e.target.id !== 'cpf') return;
 
+    //corta tudo que não é número e números a mais
     const onlyDigits = e.target.value.replace(/\D/g, '').slice(0, 11);
     e.target.value = onlyDigits
-        .replace(/(\d{3})(\d)/, '$1.$2')
+
+        .replace(/(\d{3})(\d)/, '$1.$2'/*insere um ponto entre o número*/) 
         .replace(/(\d{3})(\d)/, '$1.$2')
         .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
 });
